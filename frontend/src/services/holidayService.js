@@ -1,55 +1,18 @@
-import axios from "axios";
-
-/* =========================================
-   Axios Instance
-========================================= */
-
-const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
-  withCredentials: true,
-});
-
-/* =========================================
-   API Endpoints
-========================================= */
+import api from "./api";
 
 const BASE_URL = "/holiday";
 
-/* =========================================
-   Holiday Service
-========================================= */
-
 export const holidayService = {
-  /* =========================================
-     Get All Holidays
-  ========================================= */
-
   getHolidays: (params = {}) =>
-    API.get(BASE_URL, {
+    api.get(BASE_URL, {
       params,
     }),
 
-  /* =========================================
-     Get Single Holiday
-  ========================================= */
+  getHolidayById: (id) => api.get(`${BASE_URL}/${id}`),
 
-  getHolidayById: (id) => API.get(`${BASE_URL}/${id}`),
+  createHoliday: (data) => api.post(BASE_URL, data),
 
-  /* =========================================
-     Create Holiday
-  ========================================= */
+  updateHoliday: (id, data) => api.put(`${BASE_URL}/${id}`, data),
 
-  createHoliday: (data) => API.post(BASE_URL, data),
-
-  /* =========================================
-     Update Holiday
-  ========================================= */
-
-  updateHoliday: (id, data) => API.put(`${BASE_URL}/${id}`, data),
-
-  /* =========================================
-     Delete Holiday
-  ========================================= */
-
-  deleteHoliday: (id) => API.delete(`${BASE_URL}/${id}`),
+  deleteHoliday: (id) => api.delete(`${BASE_URL}/${id}`),
 };

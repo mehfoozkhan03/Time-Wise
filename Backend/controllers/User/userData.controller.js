@@ -205,27 +205,40 @@ export const login = async (req, res) => {
       })
     }
 
-    const loginFingerprint = createHash('sha256')
-      .update(`${req.get('user-agent') || ''}|${req.ip || ''}`)
-      .digest('hex')
-    const isNewDevice = !userData.lastLoginFingerprint || userData.lastLoginFingerprint !== loginFingerprint
-    userData.lastActiveAt = new Date()
-    userData.lastLoginFingerprint = loginFingerprint
-    await userData.save()
+    try {
+      const loginFingerprint = createHash('sha256')
+        .update(`${req.get('user-agent') || ''}|${req.ip || ''}`)
+        .digest('hex')
+      const isNewDevice = !userData.lastLoginFingerprint || userData.lastLoginFingerprint !== loginFingerprint
 
-    if (isNewDevice) {
-      await createNotification({
-        sender: userData.adminID || userData._id,
-        senderModel: userData.adminID ? 'Admin' : 'User',
-        title: 'New device sign-in',
-        message: `Your TimeWise account was accessed from a new browser or network on ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}. If this was not you, change your password.`,
-        type: 'system',
-        preferenceKey: 'securityLogins',
-        audienceType: 'specific',
-        targetUsers: [userData._id],
-        allowSelf: true,
-        critical: true,
-      })
+      await userModel.updateOne(
+        { _id: userData._id },
+        {
+          $set: {
+            lastActiveAt: new Date(),
+            lastLoginFingerprint: loginFingerprint,
+          },
+        }
+      )
+
+      if (isNewDevice) {
+        createNotification({
+          sender: userData.adminID || userData._id,
+          senderModel: userData.adminID ? 'Admin' : 'User',
+          title: 'New device sign-in',
+          message: `Your TimeWise account was accessed from a new browser or network on ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}. If this was not you, change your password.`,
+          type: 'system',
+          preferenceKey: 'securityLogins',
+          audienceType: 'specific',
+          targetUsers: [userData._id],
+          allowSelf: true,
+          critical: true,
+        }).catch((notifErr) => {
+          console.warn('Sign-in notification dispatch skipped:', notifErr?.message || notifErr)
+        })
+      }
+    } catch (fingerprintError) {
+      console.warn('Non-blocking sign-in tracking failed:', fingerprintError?.message || fingerprintError)
     }
 
     const token = jwt.sign(
@@ -240,10 +253,16 @@ export const login = async (req, res) => {
       },
     )
 
+    const isSecure =
+      process.env.NODE_ENV === "production" ||
+      process.env.RENDER === "true" ||
+      req.secure ||
+      req.headers["x-forwarded-proto"] === "https";
+
     res.cookie('token', token, {
       httpOnly: false,
-      secure: false,
-      sameSite: 'Lax',
+      secure: isSecure,
+      sameSite: isSecure ? 'None' : 'Lax',
       maxAge: (24 / 2) * 60 * 60 * 1000,
     })
 
@@ -257,6 +276,7 @@ export const login = async (req, res) => {
       description: 'Redirecting you to your home...',
       reason: 'You have been successfully authenticated.',
       user,
+      token,
       role: 'user',
     })
   } catch (error) {
@@ -607,10 +627,16 @@ export const getUserProfile = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
+    const isSecure =
+      process.env.NODE_ENV === "production" ||
+      process.env.RENDER === "true" ||
+      req.secure ||
+      req.headers["x-forwarded-proto"] === "https";
+
     res.clearCookie('token', {
       httpOnly: false,
-      secure: false,
-      sameSite: 'Lax',
+      secure: isSecure,
+      sameSite: isSecure ? 'None' : 'Lax',
     })
 
     return res.status(200).json({

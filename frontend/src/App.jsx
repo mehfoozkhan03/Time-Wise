@@ -50,7 +50,7 @@ function AppContent() {
   }, [user?._id]);
 
   useEffect(() => {
-    if (!user?._id || !isEmployeeAuthenticated) {
+    if (!user?._id || !isEmployeeAuthenticated || isAdminAuthenticated) {
       setNotificationPreferencesReady(false);
       return;
     }
@@ -68,7 +68,7 @@ function AppContent() {
     return () => {
       active = false;
     };
-  }, [isEmployeeAuthenticated, user?._id]);
+  }, [isAdminAuthenticated, isEmployeeAuthenticated, user?._id]);
 
   useEffect(() => {
     socket.on('new-notification', (notification) => {
@@ -112,7 +112,6 @@ function AppContent() {
       socket.off('new-notification');
     };
   }, [dispatch, notificationPreferencesReady, user?._id]);
-  {isAdminAuthenticated && <AdminChatBot />}
 
   return (
     <FloatingControlsProvider>

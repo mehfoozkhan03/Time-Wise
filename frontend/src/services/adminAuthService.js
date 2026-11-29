@@ -1,31 +1,16 @@
-import axios from "axios";
-
-const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
-  withCredentials: true,
-});
+import api from "./api";
 
 export const adminAuthService = {
-  login: (data) => API.post("/admin/adminlogin", data),
+  login: (data) => api.post("/admin/adminlogin", data),
 
   logout() {
-    return API.post("/admin/logout");
+    return api.post("/admin/logout");
   },
 
   //# Admin can add employee
   createEmployee(data) {
-    return API.post("/admin/employees", data);
+    return api.post("/admin/employees", data);
   },
-
-  // getAllUser(page, limit, search = "", department = "All", status = "All") {
-  //   return API.get(
-  //     `/admin/users?page=${page}&limit=${limit}&search=${encodeURIComponent(
-  //       search,
-  //     )}&department=${encodeURIComponent(
-  //       department,
-  //     )}&status=${encodeURIComponent(status)}`,
-  //   );
-  // },
 
   getAllUser(
   page,
@@ -35,7 +20,7 @@ export const adminAuthService = {
   status = "All",
   sortBy = "newest",
 ) {
-  return API.get(
+  return api.get(
     `/admin/users?page=${page}` +
       `&limit=${limit}` +
       `&search=${encodeURIComponent(search)}` +
@@ -46,63 +31,63 @@ export const adminAuthService = {
 },
 
   getRecentEmployees() {
-    return API.get("/admin/recent-employees");
+    return api.get("/admin/recent-employees");
   },
 
   updateUser(userId, userData) {
-    return API.put(`/admin/users/${userId}`, userData);
+    return api.put(`/admin/users/${userId}`, userData);
   },
 
   updateUserDepartment(userId, department) {
-    return API.patch(`/admin/${userId}/department`, {
+    return api.patch(`/admin/${userId}/department`, {
       department,
     });
   },
 
   updateUserDesignation(userId, designation) {
-    return API.patch(`/admin/${userId}/designation`, {
+    return api.patch(`/admin/${userId}/designation`, {
       designation,
     });
   },
 
   updateRole(userId, role) {
-    return API.patch(`/admin/${userId}/role`, {
+    return api.patch(`/admin/${userId}/role`, {
       role,
     });
   },
 
   getAllTodayAttendance() {
-    return API.get("/admin/attendance/today");
+    return api.get("/admin/attendance/today");
   },
 
   togglePinThought(postId) {
-    return API.patch(`/admin/thoughts/${postId}/pin`);
+    return api.patch(`/admin/thoughts/${postId}/pin`);
   },
 
   deleteThoughtbyAdmin(postId) {
-    return API.delete(`/admin/delete/thoughts/${postId}`);
+    return api.delete(`/admin/delete/thoughts/${postId}`);
   },
 
   //# Get featured thought for admin home page
   getFeaturedThought() {
-    return API.get("/admin/posts/featured");
+    return api.get("/admin/posts/featured");
   },
 
   //# Delete employee by admin
   deleteUser: async (userId) => {
-    return await API.delete(`/admin/users/${userId}`);
+    return await api.delete(`/admin/users/${userId}`);
   },
 
   //# Change employee password by Admin
   changeUserPassword(userId, newPassword) {
-    return API.patch(`/admin/users/${userId}/password`, {
+    return api.patch(`/admin/users/${userId}/password`, {
       newPassword,
     });
   },
 
   //# Change Admin Password
   changeOwnPassword(currentPassword, newPassword) {
-    return API.patch("/admin/change-password", {
+    return api.patch("/admin/change-password", {
       currentPassword,
       newPassword,
     });

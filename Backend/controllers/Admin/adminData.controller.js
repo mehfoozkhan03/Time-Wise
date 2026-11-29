@@ -63,10 +63,16 @@ export const admin_login = async (req, res) => {
       },
     );
 
+    const isSecure =
+      process.env.NODE_ENV === "production" ||
+      process.env.RENDER === "true" ||
+      req.secure ||
+      req.headers["x-forwarded-proto"] === "https";
+
     res.cookie("adminToken", token, {
       httpOnly: false,
-      secure: false,
-      sameSite: "Lax",
+      secure: isSecure,
+      sameSite: isSecure ? "None" : "Lax",
       maxAge: (24 / 2) * 60 * 60 * 1000,
     });
 
@@ -81,6 +87,7 @@ export const admin_login = async (req, res) => {
       description: "Redirecting you to your home...",
       reason: "You have been successfully authenticated as admin.",
       user,
+      token,
       role: "admin",
     });
   } catch (error) {
@@ -111,10 +118,16 @@ export const admin_login = async (req, res) => {
 export const adminLogout = async (req, res) => {
   try {
     await AdminAIConversation.deleteOne({ adminID: req.admin.adminID });
+    const isSecure =
+      process.env.NODE_ENV === "production" ||
+      process.env.RENDER === "true" ||
+      req.secure ||
+      req.headers["x-forwarded-proto"] === "https";
+
     res.clearCookie("adminToken", {
       httpOnly: false,
-      secure: false,
-      sameSite: "Lax",
+      secure: isSecure,
+      sameSite: isSecure ? "None" : "Lax",
     });
 
     return res.status(200).json({

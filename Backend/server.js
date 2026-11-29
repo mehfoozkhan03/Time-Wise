@@ -28,6 +28,9 @@ import { userAnnouncementRoutes } from "./routes/userAnnouncement.routes.js";
 import { startNotificationScheduler } from "./services/notificationScheduler.service.js";
 
 dotenv.config();
+if (!process.env.DataBase) {
+  dotenv.config({ path: ".env.production" });
+}
 
 const server = express();
 
@@ -47,6 +50,8 @@ server.use(
       "https://time-wise-7hx3.onrender.com",
     ],
     credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization", "x-auth-token"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   }),
 );
 

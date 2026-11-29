@@ -2,7 +2,15 @@ import jwt from "jsonwebtoken";
 
 export const adminAuth = (req, res, next) => {
   try {
-    const adminToken = req.cookies?.adminToken;
+    const authHeader = req.headers.authorization;
+    const bearerToken = authHeader?.startsWith("Bearer ")
+      ? authHeader.slice(7).trim()
+      : null;
+
+    const adminToken =
+      req.cookies?.adminToken ||
+      bearerToken ||
+      req.headers["x-auth-token"];
 
     if (!adminToken) {
       return res.status(401).json({

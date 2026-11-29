@@ -83,6 +83,7 @@ export const Notification = () => {
 
   // Load preferences from the signed-in employee's account.
   useEffect(() => {
+    if (!user?._id) return;
     let active = true;
     getNotificationPreferences()
       .then(({ data }) => {
