@@ -1,0 +1,389 @@
+
+.adminProfile-container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: #fff;
+  min-height: 530px;
+}
+
+/* ================= Banner ================= */
+
+.adminProfile-banner {
+  width: 100%;
+  height: 202px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--primary);
+  overflow: hidden;
+}
+
+.adminProfile-banner::before {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 180px;
+  left: -10%;
+  top: -100px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.adminProfile-bannerCrown {
+  position: absolute;
+  right: 75px;
+  top: 43px;
+  width: 100px;
+  height: 100px;
+  stroke-width: 2.5;
+}
+
+/* ================= Profile Content ================= */
+
+.adminProfile-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 38px 32px;
+}
+
+.adminProfile-main {
+  min-height: 390px;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* ================= Avatar ================= */
+
+.adminProfile-avatarWrapper {
+  width: 210px;
+  height: 210px;
+  flex-shrink: 0;
+  position: relative;
+  margin-top: 140px;
+}
+
+.adminProfile-avatar {
+  width: 210px;
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+  border: 5px solid var(--border);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.adminProfile-avatarCrown {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  color: #ffbf24;
+  stroke-width: 2.5;
+  z-index: 3;
+}
+
+/* Avatar Person Illustration */
+
+.adminProfile-person {
+  position: absolute;
+  width: 140px;
+  height: 150px;
+  left: 50%;
+  bottom: -3px;
+  transform: translateX(-50%);
+}
+
+.adminProfile-hair {
+  position: absolute;
+  z-index: 2;
+  width: 68px;
+  height: 52px;
+  background: #18243a;
+  border-radius: 30px 30px 12px 12px;
+  top: 4px;
+  left: 36px;
+}
+
+.adminProfile-face {
+  position: absolute;
+  z-index: 1;
+  width: 60px;
+  height: 76px;
+  background: #f5b27e;
+  border-radius: 40% 40% 45% 45%;
+  top: 25px;
+  left: 40px;
+}
+
+.adminProfile-neck {
+  position: absolute;
+  z-index: 2;
+  width: 28px;
+  height: 30px;
+  background: #f5b27e;
+  top: 87px;
+  left: 56px;
+}
+
+.adminProfile-body {
+  position: absolute;
+  bottom: -20px;
+  left: 5px;
+  width: 130px;
+  height: 90px;
+  background: #202b40;
+  border-radius: 65px 65px 0 0;
+}
+
+.adminProfile-shirt {
+  position: absolute;
+  width: 42px;
+  height: 65px;
+  background: #ffffff;
+  top: 0;
+  left: 44px;
+  clip-path: polygon(0 0, 50% 22%, 100% 0, 50% 100%);
+}
+
+.adminProfile-avatarBadge {
+  position: absolute;
+  right: -7px;
+  bottom: 4px;
+  background: var(--primary);
+  padding: 5px 15px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  z-index: 4;
+}
+
+/* ================= Admin Details ================= */
+
+.adminProfile-details {
+  padding-top: 145px;
+  margin-left: 55px;
+}
+
+.adminProfile-details h1 {
+  font-size: 44px;
+  font-weight: 750;
+  margin: 0 0 8px;
+  letter-spacing: -1px;
+}
+
+.adminProfile-adminBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--primary);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.adminProfile-adminBadge svg {
+  color: #ffdb50;
+}
+
+.adminProfile-designation {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 10px 0 3px;
+}
+
+.adminProfile-designation span {
+  color: var(--text_secondary);
+  margin: 0 5px;
+}
+
+.adminProfile-description {
+  font-size: 16px;
+  color: var(--text_secondary);
+  margin: 0;
+}
+
+/* ================= Active Status ================= */
+
+.adminProfile-status {
+  position: absolute;
+  top: 220px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: rgba(0, 190, 135, 0.13);
+  border: 1px solid rgba(0, 190, 135, 0.18);
+  color: #00e5a0;
+  padding: 7px 17px;
+  border-radius: 35px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.adminProfile-status span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16e6ad;
+  box-shadow: 0 0 12px rgba(22, 230, 173, 0.5);
+}
+
+/* ================= Information Grid ================= */
+
+.adminProfile-infoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.adminProfile-infoCard {
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-radius: 18px;
+  transition: 0.3s ease;
+}
+
+.adminProfile-infoCard:hover {
+  background: var();
+  transform: translateY(-3px);
+}
+
+.adminProfile-infoIcon {
+  color: #40a8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.adminProfile-infoIcon svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.2;
+}
+
+.adminProfile-infoText {
+  min-width: 0;
+}
+
+.adminProfile-infoText span {
+  display: block;
+  color: var(--text_secondary);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.adminProfile-infoText h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ================= Responsive ================= */
+
+@media (max-width: 1100px) {
+  .adminProfile-infoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adminProfile-main {
+    min-height: 360px;
+  }
+
+  .adminProfile-status {
+    top: 210px;
+  }
+}
+
+@media (max-width: 650px) {
+  .adminProfile-content {
+    padding: 0 18px 22px;
+  }
+
+  .adminProfile-main {
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 25px;
+  }
+
+  .adminProfile-banner {
+    height: 145px;
+  }
+
+  .adminProfile-bannerCrown {
+    right: 20px;
+    width: 65px;
+    height: 65px;
+  }
+
+  .adminProfile-avatarWrapper {
+    width: 150px;
+    height: 150px;
+    margin-top: 65px;
+  }
+
+  .adminProfile-avatar {
+    width: 150px;
+    height: 150px;
+  }
+
+  .adminProfile-person {
+    transform: translateX(-50%) scale(0.75);
+    transform-origin: bottom center;
+  }
+
+  .adminProfile-avatarBadge {
+    font-size: 13px;
+    padding: 6px 13px;
+  }
+
+  .adminProfile-details {
+    margin: 20px 0 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .adminProfile-details h1 {
+    font-size: 30px;
+  }
+
+  .adminProfile-adminBadge {
+    font-size: 14px;
+  }
+
+  .adminProfile-designation,
+  .adminProfile-description {
+    font-size: 14px;
+  }
+
+  .adminProfile-status {
+    position: static;
+    margin-top: 20px;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .adminProfile-infoGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .adminProfile-infoCard {
+    min-height: 85px;
+    padding: 15px;
+  }
+}

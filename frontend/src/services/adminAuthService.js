@@ -27,23 +27,29 @@ export const adminAuthService = {
   //   );
   // },
 
+  //# Admin Profile
+  // Get Admin Profile
+  getAdminProfile() {
+    return API.get("/admin/profile");
+  },
+
   getAllUser(
-  page,
-  limit,
-  search = "",
-  department = "All",
-  status = "All",
-  sortBy = "newest",
-) {
-  return API.get(
-    `/admin/users?page=${page}` +
+    page,
+    limit,
+    search = "",
+    department = "All",
+    status = "All",
+    sortBy = "newest",
+  ) {
+    return API.get(
+      `/admin/users?page=${page}` +
       `&limit=${limit}` +
       `&search=${encodeURIComponent(search)}` +
       `&department=${encodeURIComponent(department)}` +
       `&status=${encodeURIComponent(status)}` +
       `&sortBy=${encodeURIComponent(sortBy)}`,
-  );
-},
+    );
+  },
 
   getRecentEmployees() {
     return API.get("/admin/recent-employees");

@@ -58,6 +58,7 @@ import { Login } from "../pages/Login";
 import { AdminLogin } from "../pages/AdminLogin";
 import { DashboardAppearance } from "../components/Dashboard/DashboardAppearance/DashboardAppearance";
 import { EmployeeAnnouncements } from "../pages/Announcement/EmployeeAnnouncements";
+import { AdminProfile } from "../components/Dashboard/AdminProfile/AdminProfile";
 // import {AdminLogin} from "../pages/AdminLogin";
 
 export const AppRoutes = () => {
@@ -294,6 +295,7 @@ export const AppRoutes = () => {
               path="setting"
               element={<DashboardSetting />}
             />
+            <Route path="admin-profile" element={<AdminProfile />} />
           </Route>
         </Route>
       </Routes>

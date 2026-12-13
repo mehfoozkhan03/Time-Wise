@@ -18,6 +18,23 @@ export const loginAdmin = createAsyncThunk(
   },
 );
 
+
+//# ================= Fetch Admin Profile =================
+export const fetchAdminProfile = createAsyncThunk(
+  "adminAuth/fetchAdminProfile",
+  async (_, thunkAPI) => {
+    try {
+      const { data } = await adminAuthService.getAdminProfile();
+
+      return data.admin;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
+    }
+  },
+);
+
 //# ================= Create Employee =================
 export const createEmployee = createAsyncThunk(
   "adminAuth/createEmployee",
@@ -327,6 +344,9 @@ const initialState = {
 
   activeSort: "recently_active",
   inactiveSort: "newest",
+
+  isProfileLoading: false,
+  profileError: null,
 };
 
 const adminAuthSlice = createSlice({
@@ -377,7 +397,8 @@ const adminAuthSlice = createSlice({
       .addCase(loginAdmin.fulfilled, (state, action) => {
         state.isLoading = false;
         state.isAuthenticated = true;
-        state.admin = action.payload.admin;
+        // state.admin = action.payload.admin;
+        state.admin = action.payload.user;
       })
 
       .addCase(loginAdmin.rejected, (state, action) => {
@@ -386,6 +407,23 @@ const adminAuthSlice = createSlice({
         state.admin = null;
         state.isError = true;
         state.errorMessage = action.payload;
+      })
+
+
+      //# ===================== Getting admin Profile ===================
+      .addCase(fetchAdminProfile.pending, (state) => {
+        state.isProfileLoading = true;
+        state.profileError = null;
+      })
+
+      .addCase(fetchAdminProfile.fulfilled, (state, action) => {
+        state.isProfileLoading = false;
+        state.admin = action.payload;
+      })
+
+      .addCase(fetchAdminProfile.rejected, (state, action) => {
+        state.isProfileLoading = false;
+        state.profileError = action.payload;
       })
 
       //# ================= Admin can Create Employee =================

@@ -2,6 +2,7 @@ import express from "express";
 import {
   admin_login,
   adminLogout,
+  getAdminProfile,
   getAllTodayAttendance,
   getAllUser,
   getCalendarEmployees,
@@ -45,6 +46,8 @@ const adminRoutes = express.Router();
 adminRoutes.post("/adminlogin", admin_login);
 
 adminRoutes.post("/logout", adminAuth, adminLogout);
+
+adminRoutes.get("/profile", adminAuth, getAdminProfile);
 
 adminRoutes.get("/theme", adminAuth, getAdminTheme);
 

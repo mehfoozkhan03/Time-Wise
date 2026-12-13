@@ -51,6 +51,10 @@ export const admin_login = async (req, res) => {
       });
     }
 
+    // Update Admin Last Login
+    admin.lastLoginAt = new Date();
+    await admin.save();
+
     const token = jwt.sign(
       {
         adminID: admin._id,
@@ -134,6 +138,38 @@ export const adminLogout = async (req, res) => {
         process.env.NODE_ENV === "development"
           ? error.message
           : "Please try again later.",
+    });
+  }
+};
+
+
+//# ================= Get Admin Profile =================
+
+export const getAdminProfile = async (req, res) => {
+  try {
+    const admin = await AdminModel.findById(req.admin.adminID).select(
+      "-password",
+    );
+
+    if (!admin) {
+      return res.status(404).json({
+        success: false,
+        message: "Admin profile not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Admin profile fetched successfully.",
+      admin,
+    });
+  } catch (error) {
+    console.error("Get Admin Profile Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch admin profile.",
+      error: error.message,
     });
   }
 };

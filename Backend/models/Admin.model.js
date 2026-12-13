@@ -1,29 +1,60 @@
-// import mongoose, { Schema } from 'mongoose';
+// import mongoose from "mongoose";
 
-// const AdminSchema = mongoose.Schema(
+// const AdminSchema = new mongoose.Schema(
 //   {
-//     email: String,
-//     password: String,
+//     email: {
+//       type: String,
+//       required: true,
+//     },
+
+//     password: {
+//       type: String,
+//       required: true,
+//     },
+
+//     theme: {
+//       type: String,
+//       enum: ["light", "dark", "system"],
+//       default: "system",
+//     },
 //   },
 //   {
 //     versionKey: false,
 //   },
 // );
 
-// export const AdminModel = mongoose.model('Admin', AdminSchema);
+// export const AdminModel = mongoose.model("Admin", AdminSchema);
+
+
 
 import mongoose from "mongoose";
 
 const AdminSchema = new mongoose.Schema(
   {
+    name: {
+      type: String,
+      trim: true,
+    },
+
     email: {
       type: String,
       required: true,
+      unique: true,
     },
 
     password: {
       type: String,
       required: true,
+    },
+
+    role: {
+      type: String,
+      default: "admin",
+    },
+
+    lastLoginAt: {
+      type: Date,
+      default: null,
     },
 
     theme: {
@@ -34,6 +65,7 @@ const AdminSchema = new mongoose.Schema(
   },
   {
     versionKey: false,
+    timestamps: true,
   },
 );
 

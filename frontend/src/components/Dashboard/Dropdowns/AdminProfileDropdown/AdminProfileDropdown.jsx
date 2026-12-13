@@ -16,6 +16,8 @@ import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { Modal } from "../../../Modal/Modal";
 
+import { NavLink } from "react-router-dom"
+
 export const AdminProfile = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -173,12 +175,14 @@ export const AdminProfile = () => {
 
           <div className="admin-dropdown-divider" />
 
-          <button className="admin-dropdown-item">
+          <NavLink to="admin-profile" onClick={() => setIsOpen(false)} className="admin-dropdown-item">
             <FiUser />
             <span>My Profile</span>
-          </button>
+          </NavLink>
 
-          <button className="admin-dropdown-item">
+          <button className="admin-dropdown-item" onClick={() => {
+            setIsOpen(false)
+          }}>
             <FiSettings />
             <span>Account Settings</span>
           </button>
@@ -217,78 +221,78 @@ export const AdminProfile = () => {
       )}
       {showPasswordModal && (
         <Modal isOpen overlayClassName="admin-password-modal-overlay" className="admin-password-modal">
-            <div className="admin-password-icon">
-              <FiLock />
-            </div>
+          <div className="admin-password-icon">
+            <FiLock />
+          </div>
 
-            <h3>Change Password</h3>
+          <h3>Change Password</h3>
 
-            <p className="admin-password-description">
-              Enter your current password and choose a new password.
-            </p>
+          <p className="admin-password-description">
+            Enter your current password and choose a new password.
+          </p>
 
-            {/* CURRENT PASSWORD */}
-            <div className="admin-password-input-group">
-              <label>Current Password</label>
+          {/* CURRENT PASSWORD */}
+          <div className="admin-password-input-group">
+            <label>Current Password</label>
 
-              <input
-                type="password"
-                name="currentPassword"
-                value={passwordData.currentPassword}
-                onChange={handlePasswordChange}
-                placeholder="Enter current password"
-                disabled={isChangingPassword}
-              />
-            </div>
+            <input
+              type="password"
+              name="currentPassword"
+              value={passwordData.currentPassword}
+              onChange={handlePasswordChange}
+              placeholder="Enter current password"
+              disabled={isChangingPassword}
+            />
+          </div>
 
-            {/* NEW PASSWORD */}
-            <div className="admin-password-input-group">
-              <label>New Password</label>
+          {/* NEW PASSWORD */}
+          <div className="admin-password-input-group">
+            <label>New Password</label>
 
-              <input
-                type="password"
-                name="newPassword"
-                value={passwordData.newPassword}
-                onChange={handlePasswordChange}
-                placeholder="Enter new password"
-                disabled={isChangingPassword}
-              />
-            </div>
+            <input
+              type="password"
+              name="newPassword"
+              value={passwordData.newPassword}
+              onChange={handlePasswordChange}
+              placeholder="Enter new password"
+              disabled={isChangingPassword}
+            />
+          </div>
 
-            {/* CONFIRM PASSWORD */}
-            <div className="admin-password-input-group">
-              <label>Confirm New Password</label>
+          {/* CONFIRM PASSWORD */}
+          <div className="admin-password-input-group">
+            <label>Confirm New Password</label>
 
-              <input
-                type="password"
-                name="confirmPassword"
-                value={passwordData.confirmPassword}
-                onChange={handlePasswordChange}
-                placeholder="Confirm new password"
-                disabled={isChangingPassword}
-              />
-            </div>
+            <input
+              type="password"
+              name="confirmPassword"
+              value={passwordData.confirmPassword}
+              onChange={handlePasswordChange}
+              placeholder="Confirm new password"
+              disabled={isChangingPassword}
+            />
+          </div>
 
-            {/* BUTTONS */}
-            <div className="admin-password-modal-actions">
-              <button
-                type="button"
-                className="admin-password-cancel"
-                onClick={closePasswordModal}
-                disabled={isChangingPassword}
-              >
-                Cancel
-              </button>
+          {/* BUTTONS */}
+          <div className="admin-password-modal-actions">
+            <button
+              type="button"
+              className="admin-password-cancel"
+              onClick={closePasswordModal}
+              disabled={isChangingPassword}
+            >
+              Cancel
+            </button>
 
-              <button
-                type="button"
-                className="admin-password-confirm"
-                onClick={handleChangePassword}
-                disabled={isChangingPassword}
-              >
-                {isChangingPassword ? "Changing..." : "Change Password"}
-              </button>
-            </div>
+            <button
+              type="button"
+              className="admin-password-confirm"
+              onClick={handleChangePassword}
+              disabled={isChangingPassword}
+            >
+              {isChangingPassword ? "Changing..." : "Change Password"}
+            </button>
+          </div>
         </Modal>
       )}
       {showLogoutModal && createPortal(
