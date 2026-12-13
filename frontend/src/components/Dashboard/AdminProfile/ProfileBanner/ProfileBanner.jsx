@@ -40,6 +40,14 @@ export const ProfileBanner = () => {
         },
     ];
 
+    if (isProfileLoading) {
+        return <p>Loading admin profile...</p>;
+    }
+
+    if (profileError) {
+        return <p>Profile Error: {profileError}</p>;
+    }
+
     return (
         <>
             <div className="adminProfile-container">
