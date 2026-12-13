@@ -304,10 +304,30 @@ export const deleteUser = createAsyncThunk(
   },
 );
 
+const getInitialAdminAuth = () => {
+  try {
+    const hasCookie =
+      typeof document !== "undefined" &&
+      document.cookie.split("; ").some((cookie) => {
+        const [k, v] = cookie.split("=");
+        return k === "adminToken" && v && v !== "undefined" && v !== "null";
+      });
+    const rawStorage =
+      typeof localStorage !== "undefined" ? localStorage.getItem("adminToken") : null;
+    const hasStorage = Boolean(
+      rawStorage &&
+      rawStorage !== "undefined" &&
+      rawStorage !== "null" &&
+      rawStorage.trim() !== ""
+    );
+    return hasCookie || hasStorage;
+  } catch {
+    return false;
+  }
+};
+
 const initialState = {
-  isAuthenticated: document.cookie
-    .split("; ")
-    .some((cookie) => cookie.startsWith("adminToken=")),
+  isAuthenticated: getInitialAdminAuth(),
 
   admin: null,
 
@@ -361,6 +381,11 @@ const adminAuthSlice = createSlice({
       state.isLoading = false;
       state.isError = false;
       state.errorMessage = "";
+      try {
+        localStorage.removeItem("adminToken");
+      } catch {
+        // Ignore storage error
+      }
     },
     setSearch(state, action) {
       state.search = action.payload;
@@ -407,6 +432,11 @@ const adminAuthSlice = createSlice({
         state.admin = null;
         state.isError = true;
         state.errorMessage = action.payload;
+        try {
+          localStorage.removeItem("adminToken");
+        } catch {
+          // Ignore storage error
+        }
       })
 
 

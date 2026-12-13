@@ -6,7 +6,7 @@ import http from "http";
 import { initializeSocket } from "./socket/socket.js";
 
 import { Connection } from "./config/db.js";
-import { userRoutes } from "./routes/User.routes.js";
+import { userRoutes } from "./routes/User.Routes.js";
 import postRoutes from "./routes/Post.routes.js";
 import { attendanceRouter } from "./routes/Attendance.routes.js";
 
@@ -25,8 +25,12 @@ import { adminThoughtRoute } from "./routes/AdminThought.route.js";
 import { announcementRoutes } from "./routes/Announcement.route.js";
 import { adminNotificationRoutes } from "./routes/AdminNotification.routes.js";
 import { userAnnouncementRoutes } from "./routes/userAnnouncement.routes.js";
+import { startNotificationScheduler } from "./services/notificationScheduler.service.js";
 
 dotenv.config();
+if (!process.env.DataBase) {
+  dotenv.config({ path: ".env.production" });
+}
 
 const server = express();
 
@@ -43,14 +47,21 @@ server.use(
       "http://localhost:8000",
       "http://localhost:5173",
       "http://localhost:5174",
+      "https://time-wise-7hx3.onrender.com",
     ],
     credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization", "x-auth-token"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   }),
 );
 
 server.use(express.json(), express.text(), cookieParser());
 
 // ================= Routes =================
+
+server.get("/", (req, res) => {
+  res.send("working fine welcome to time-wise");
+});
 
 //# Admin Route
 server.use("/admin", adminRoutes);
@@ -64,7 +75,6 @@ server.use("/admin/calendar", adminCalendarRoutes);
 
 //# Admin Notification Route
 server.use("/admin/notifications", adminNotificationRoutes);
-
 
 //# User Announcement
 server.use("/user", userAnnouncementRoutes);
@@ -92,10 +102,11 @@ server.use("/ai", aiRoutes);
 
 // ================= Server =================
 
-httpServer.listen(process.env.Port, async () => {
+httpServer.listen(process.env.Port, "0.0.0.0", async () => {
   try {
     await Connection();
     console.log("DB Connected successfully ✅");
+    startNotificationScheduler();
   } catch (error) {
     console.log(error);
     console.log("DB Crashed! Something went wrong ❌");

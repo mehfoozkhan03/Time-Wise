@@ -150,10 +150,30 @@ export const updateProfile = createAsyncThunk(
   },
 );
 
+const getInitialAuth = () => {
+  try {
+    const hasCookie =
+      typeof document !== "undefined" &&
+      document.cookie.split("; ").some((cookie) => {
+        const [k, v] = cookie.split("=");
+        return k === "token" && v && v !== "undefined" && v !== "null";
+      });
+    const rawStorage =
+      typeof localStorage !== "undefined" ? localStorage.getItem("token") : null;
+    const hasStorage = Boolean(
+      rawStorage &&
+      rawStorage !== "undefined" &&
+      rawStorage !== "null" &&
+      rawStorage.trim() !== ""
+    );
+    return hasCookie || hasStorage;
+  } catch {
+    return false;
+  }
+};
+
 const initialState = {
-  isAuthenticated: document.cookie
-    .split("; ")
-    .some((cookie) => cookie.startsWith("token=")),
+  isAuthenticated: getInitialAuth(),
 
   isLoading: false,
   isUpdatingProfile: false,
@@ -170,6 +190,11 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
       state.errorMessage = "";
       state.isError = false;
+      try {
+        localStorage.removeItem("token");
+      } catch {
+        // Ignore storage error
+      }
     },
   },
 
@@ -188,6 +213,13 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.isAuthenticated = true;
         state.user = action.payload.user;
+        if (action.payload?.token) {
+          try {
+            localStorage.setItem("token", action.payload.token);
+          } catch {
+            // Ignore storage error
+          }
+        }
       })
 
       .addCase(loginUser.rejected, (state, action) => {
@@ -196,6 +228,11 @@ const authSlice = createSlice({
         state.user = null;
         state.isError = true;
         state.errorMessage = action.payload;
+        try {
+          localStorage.removeItem("token");
+        } catch {
+          // Ignore storage error
+        }
       })
 
       // ================= Register =================
@@ -228,9 +265,7 @@ const authSlice = createSlice({
       .addCase(fetchCurrentUser.fulfilled, (state, action) => {
         state.isLoading = false;
         state.user = action.payload;
-        state.isAuthenticated = document.cookie
-          .split("; ")
-          .some((cookie) => cookie.startsWith("token="));
+        state.isAuthenticated = true;
       })
 
       .addCase(fetchCurrentUser.rejected, (state, action) => {
@@ -239,6 +274,11 @@ const authSlice = createSlice({
         state.isAuthenticated = false;
         state.isError = true;
         state.errorMessage = action.payload;
+        try {
+          localStorage.removeItem("token");
+        } catch {
+          // Ignore storage error
+        }
       })
 
       // ================= Theme Update =================

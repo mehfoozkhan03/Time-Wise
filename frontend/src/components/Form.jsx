@@ -91,12 +91,13 @@ export const Form = ({
   }
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+     e.preventDefault();
 
-    const validationErrors = validateForm(form, fields)
-    setErrors(validationErrors)
+  const validationErrors = validateForm(form, endpoint);
 
-    if (Object.keys(validationErrors).length > 0) return
+  setErrors(validationErrors);
+
+  if (Object.keys(validationErrors).length > 0) return;
 
     try {
       let response
@@ -161,7 +162,10 @@ export const Form = ({
             response.payload?.message ||
             'Account created successfully.',
           description: 'Please log in with your credentials.',
-          onCloseCb: resetForm,
+           onCloseCb: () => {
+            resetForm()
+            navigate('/login', { replace: true })
+          },
         })
 
         return
@@ -456,3 +460,4 @@ export const Form = ({
     </>
   )
 }
+// nmcc
