@@ -25,7 +25,7 @@ export const adminAuthService = {
   //# Admin Profile
   // Get Admin Profile
   getAdminProfile() {
-    return API.get("/admin/profile");
+    return api.get("/admin/profile");
   },
 
   getAllUser(
@@ -36,7 +36,7 @@ export const adminAuthService = {
     status = "All",
     sortBy = "newest",
   ) {
-    return API.get(
+    return api.get(
       `/admin/users?page=${page}` +
       `&limit=${limit}` +
       `&search=${encodeURIComponent(search)}` +
